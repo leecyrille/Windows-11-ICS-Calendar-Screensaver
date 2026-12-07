@@ -17,6 +17,7 @@ public class SettingsForm : Form
     private readonly CheckBox _scheduleTheme = new();
     private readonly DateTimePicker _darkStart = new();
     private readonly DateTimePicker _darkEnd = new();
+    private readonly CheckBox _weekStartsSunday = new();
     private readonly Button _testButton = new();
     private AppSettings _settings;
 
@@ -189,6 +190,11 @@ public class SettingsForm : Form
         themeRow.Controls.Add(MakeInlineLabel("to"));
         themeRow.Controls.Add(_darkEnd);
 
+        // --- week start ---
+        _weekStartsSunday.Text = "Start the week on Sunday";
+        _weekStartsSunday.AutoSize = true;
+        _weekStartsSunday.Margin = new Padding(0, 0, 0, 6);
+
         var note = new Label
         {
             AutoSize = true,
@@ -286,6 +292,7 @@ public class SettingsForm : Form
         AddFill(folderPanel, 42);
         AddAuto(intervals);
         AddAuto(themeRow);
+        AddAuto(_weekStartsSunday);
         AddAuto(note);
         AddAuto(footer);
 
@@ -390,6 +397,7 @@ public class SettingsForm : Form
         _scheduleTheme.Checked = scheduled;
         _darkStart.Value = DateTime.Today + (scheduled ? darkStart : new TimeSpan(21, 0, 0));
         _darkEnd.Value = DateTime.Today + (scheduled ? darkEnd : new TimeSpan(7, 0, 0));
+        _weekStartsSunday.Checked = _settings.WeekStartsSunday;
     }
 
     private void AddFeedRow(FeedConfig feed)
@@ -507,6 +515,7 @@ public class SettingsForm : Form
             Theme = _theme.SelectedIndex == 1 ? "light" : "dark",
             DarkStart = _scheduleTheme.Checked ? _darkStart.Value.ToString("HH:mm") : null,
             DarkEnd = _scheduleTheme.Checked ? _darkEnd.Value.ToString("HH:mm") : null,
+            WeekStartsSunday = _weekStartsSunday.Checked,
         };
         try
         {

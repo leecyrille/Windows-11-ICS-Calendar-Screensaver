@@ -29,7 +29,7 @@ Data flow: C# fetches/parses → serializes to JSON → `CoreWebView2.PostWebMes
 
 Left ~80% / right ~20% split:
 
-1. **Month calendar** — most of the left region. Full current-month grid, 7 columns, week starts Monday. Header with month + year, large and elegant.
+1. **Month calendar** — most of the left region. Full current-month grid, 7 columns, week starts Monday (optional Sunday start in settings). Header with month + year, large and elegant.
 2. **Task list** — slim vertical panel between the calendar grid and the photo panel (~15% of the left region's width). If this crowds the calendar at 1440p, a bottom strip is the acceptable fallback — make it a constant that's easy to change.
 3. **Photo slideshow** — right 1/5 of the screen, full height. A **collage** (2–4 photos tiled in a vertical masonry arrangement), not a single image.
 
