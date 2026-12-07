@@ -20,6 +20,7 @@ public class AppSettings
     public string Theme { get; set; } = "dark";   // "dark" | "light"
     public string? DarkStart { get; set; }        // "HH:mm"; with DarkEnd set, dark runs start → end
     public string? DarkEnd { get; set; }          // and the fixed Theme choice is ignored
+    public bool WeekStartsSunday { get; set; }    // false (default) = Monday-start weeks
 
     /// <summary>The theme to show right now: scheduled dark window (possibly crossing
     /// midnight) when configured, otherwise the fixed theme choice.</summary>

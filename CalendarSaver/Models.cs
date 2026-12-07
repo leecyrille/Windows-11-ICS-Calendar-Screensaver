@@ -34,6 +34,7 @@ public class Payload
     public int PhotoIntervalSeconds { get; set; } = 20;
     public string? LastRefresh { get; set; }
     public string Theme { get; set; } = "dark";
+    public bool WeekStartsSunday { get; set; }
 }
 
 public static class PayloadBuilder
@@ -58,6 +59,7 @@ public static class PayloadBuilder
             PhotoIntervalSeconds = settings.PhotoIntervalSeconds,
             LastRefresh = feeds.LastNetworkRefresh?.ToString("HH:mm"),
             Theme = settings.EffectiveTheme(now),
+            WeekStartsSunday = settings.WeekStartsSunday,
         };
     }
 

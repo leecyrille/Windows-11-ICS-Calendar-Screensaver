@@ -26,6 +26,7 @@ Light theme (fixed, or on a schedule — e.g. light during the day, dark at nigh
 - **Photo slideshow collage** from local folders (scanned recursively), tiles crossfade
   one at a time. No photos configured → the calendar takes the full width.
 - **Dark and light themes**, either fixed or scheduled (dark from HH:mm to HH:mm).
+- **Monday or Sunday week start** — Monday by default; tick *Start the week on Sunday* in settings.
 - Feeds refresh on an interval and are cached on disk — an offline start or a dead URL
   still shows the last good data, with a note in the footer.
 - Automatic month rollover at midnight. A big clock with the day and date fills the top of

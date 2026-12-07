@@ -41,9 +41,9 @@ function shuffle(arr) {
 
 /* ============================== calendar rendering ============================== */
 
-function monthModel(year, month /* 1-12 */) {
+function monthModel(year, month /* 1-12 */, sundayStart) {
   const first = new Date(year, month - 1, 1);
-  const offset = (first.getDay() + 6) % 7;           // Monday-start
+  const offset = sundayStart ? first.getDay() : (first.getDay() + 6) % 7;
   const daysInMonth = new Date(year, month, 0).getDate();
   const weeks = Math.ceil((offset + daysInMonth) / 7);
   const gridStart = new Date(year, month - 1, 1 - offset);
@@ -155,7 +155,8 @@ function render() {
 
   const dowRow = document.getElementById('dow-row');
   dowRow.textContent = '';
-  const base = new Date(2024, 0, 1); // a Monday
+  const sundayStart = !!payload.weekStartsSunday;
+  const base = sundayStart ? new Date(2023, 11, 31) : new Date(2024, 0, 1); // a Sunday / a Monday
   for (let i = 0; i < 7; i++) {
     const d = new Date(base);
     d.setDate(base.getDate() + i);
@@ -163,7 +164,7 @@ function render() {
   }
 
   // grid
-  const { days, weeks } = monthModel(year, month);
+  const { days, weeks } = monthModel(year, month, sundayStart);
   const { chipsByDay, spans } = indexEvents(payload);
   const weekSegs = layoutWeekSegments(spans, days, weeks);
   const grid = document.getElementById('grid');
@@ -176,7 +177,8 @@ function render() {
     const cell = el('div', 'cell');
     const w = Math.floor(i / 7);
     const col = i % 7;
-    if (col >= 5) cell.classList.add('weekend');
+    const dow = d.getDay();
+    if (dow === 0 || dow === 6) cell.classList.add('weekend');
     if (d.getMonth() !== month - 1) cell.classList.add('out');
     if (key === todayKey) cell.classList.add('today');
 
@@ -563,5 +565,6 @@ function mockPayload() {
     type: 'data', year: y, month: m, events, tasks, feeds, photos,
     photoIntervalSeconds: 6, lastRefresh: fmtTime(now),
     theme: new URLSearchParams(location.search).get('theme') || 'dark', // preview: ?theme=light
+    weekStartsSunday: new URLSearchParams(location.search).has('sunday'), // preview: ?sunday
   };
 }
